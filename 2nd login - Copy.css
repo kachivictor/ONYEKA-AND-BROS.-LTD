@@ -1,0 +1,245 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at top,#9d4edd33 0%,transparent 35%),
+    radial-gradient(circle at bottom,#b6ff0033 0%,transparent 40%),
+    #080812;
+}
+
+/* Decorative neon circles */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:#8A2BE2;
+    border-radius:50%;
+    filter:blur(180px);
+    left:-100px;
+    top:-100px;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:#B6FF00;
+    border-radius:50%;
+    filter:blur(180px);
+    right:-100px;
+    bottom:-100px;
+}
+
+/* Spotlight */
+
+.light{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:280px;
+    height:180px;
+    background:radial-gradient(circle,
+    rgba(182,255,0,.8),
+    transparent 70%);
+    filter:blur(15px);
+}
+
+/* Glass Card */
+
+.login-box{
+
+    width:430px;
+    padding:45px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 40px rgba(138,43,226,.25),
+    0 0 20px rgba(182,255,0,.15);
+
+}
+
+.login-box h1{
+
+    color:#B6FF00;
+
+    text-align:center;
+
+    font-size:42px;
+
+    margin-bottom:35px;
+
+    text-shadow:
+    0 0 10px #B6FF00,
+    0 0 30px #B6FF00;
+
+}
+
+.input-box{
+
+    position:relative;
+
+    margin-bottom:22px;
+
+}
+
+.input-box input{
+
+    width:100%;
+
+    padding:16px 50px 16px 20px;
+
+    border-radius:40px;
+
+    border:2px solid rgba(182,255,0,.4);
+
+    background:rgba(255,255,255,.04);
+
+    outline:none;
+
+    color:white;
+
+    font-size:16px;
+
+    transition:.4s;
+
+}
+
+.input-box input:focus{
+
+    border-color:#B6FF00;
+
+    box-shadow:0 0 20px #B6FF00;
+
+}
+
+.input-box input::placeholder{
+
+    color:#ddd;
+
+}
+
+.input-box i{
+
+    position:absolute;
+
+    right:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#B6FF00;
+
+}
+
+.remember{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+    color:white;
+
+    font-size:15px;
+
+}
+
+.remember a{
+
+    color:#B6FF00;
+
+    text-decoration:none;
+
+}
+
+.remember a:hover{
+
+    color:#8A2BE2;
+
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:linear-gradient(90deg,#8A2BE2,#B6FF00);
+
+    transition:.4s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 0 20px #8A2BE2,
+    0 0 35px #B6FF00;
+
+}
+
+p{
+
+    margin-top:25px;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+p a{
+
+    color:#B6FF00;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+p a:hover{
+
+    color:#8A2BE2;
+
+}

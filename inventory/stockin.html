@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONYEKA AND BROS LTD - Inventory</title>
+
+    <link rel="stylesheet" href="stock in.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ===================== SIDEBAR ===================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>ONYEKA AND BROS LTD</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="../dashboard.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li class="active">
+            <a href="stockin.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </a>
+        </li>
+
+        <li>
+            <a href="sales.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Sales
+            </a>
+        </li>
+
+        <li>
+            <a href="../place%20order.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-receipt"></i>
+                Place Order
+            </a>
+        </li>
+
+        <li>
+            <a href="../admin.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-user-shield"></i>
+                Admin
+            </a>
+        </li>
+
+        <li>
+            <a href="../settings.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+        </li>
+
+        <li>
+            <a href="../login.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ===================== MAIN ===================== -->
+
+<div class="main">
+
+<header>
+
+<div>
+
+<h1>Inventory Management</h1>
+
+<p>Manage products brought into the store.</p>
+
+</div>
+
+<button class="stockBtn">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Product
+
+</button>
+
+</header>
+
+<!-- ===================== SEARCH ===================== -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search by Product Code, Name or Category">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</div>
+
+<!-- ===================== PRODUCT FORM ===================== -->
+
+<div class="form-card">
+
+<h2>Goods Brought In</h2>
+
+<form id="productForm">
+
+<div class="grid">
+
+<!-- PRODUCT CODE -->
+
+<div>
+
+<label>Product Code</label>
+
+<input
+type="text"
+id="productCode"
+placeholder="Example: TIL001"
+required>
+
+</div>
+
+<!-- PRODUCT NAME -->
+
+<div>
+
+<label>Product Name</label>
+
+<input
+type="text"
+id="productName"
+placeholder="Enter Product Name"
+required>
+
+</div>
+
+<!-- CATEGORY -->
+
+<div>
+
+<label>Category</label>
+
+<select id="category">
+
+<option value="">Select Category</option>
+
+<option>Tiles</option>
+
+<option>Cement</option>
+
+<option>Paint</option>
+
+<option>Roofing</option>
+
+<option>Accessories</option>
+
+<option>Tools</option>
+
+<option>Electrical</option>
+
+<option>Plumbing</option>
+
+</select>
+
+</div>
+
+<!-- QUANTITY -->
+
+<div>
+
+<label>Quantity</label>
+
+<input
+type="number"
+id="quantity"
+placeholder="0"
+required>
+
+</div>
+
+<!-- COST PRICE -->
+
+<div>
+
+<label>Cost Price (₦)</label>
+
+<input
+type="number"
+id="costPrice"
+placeholder="0"
+required>
+
+</div>
+
+<!-- SELLING PRICE -->
+
+<div>
+
+<label>Selling Price (₦)</label>
+
+<input
+type="number"
+id="sellingPrice"
+placeholder="0"
+required>
+
+</div>
+
+<!-- SUPPLIER -->
+
+<div>
+
+<label>Supplier</label>
+
+<input
+type="text"
+id="supplier"
+placeholder="Supplier Name">
+
+</div>
+
+<!-- DATE RECEIVED -->
+
+<div>
+
+<label>Date Received</label>
+
+<input
+type="date"
+id="dateReceived">
+
+</div>
+
+</div>
+
+<button
+type="submit"
+class="saveBtn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Product
+
+</button>
+
+</form>
+
+</div>
+
+<!-- ===================== INVENTORY TABLE ===================== -->
+
+<div class="table-card">
+
+<div class="table-header">
+
+<h2>Available Inventory</h2>
+
+<button id="refreshBtn">
+
+<i class="fa-solid fa-rotate"></i>
+
+Refresh
+
+</button>
+
+</div>
+
+<!-- ===================== PRODUCT FORM ===================== -->
+
+<div class="form-card">
+
+<h2>Goods Brought In</h2>
+
+<form id="productForm">
+
+<div class="grid">
+
+<!-- PRODUCT CODE -->
+
+<div>
+
+<label>Product Code</label>
+
+<input
+type="text"
+id="productCode"
+placeholder="Example: TIL001"
+required>
+
+</div>
+
+<!-- PRODUCT NAME -->
+
+<div>
+
+<label>Product Name</label>
+
+<input
+type="text"
+id="productName"
+placeholder="Enter Product Name"
+required>
+
+</div>
+
+<!-- CATEGORY -->
+
+<div>
+
+<label>Category</label>
+
+<select id="category">
+
+<option value="">Select Category</option>
+
+<option>Tiles</option>
+
+<option>Cement</option>
+
+<option>Paint</option>
+
+<option>Roofing</option>
+
+<option>Accessories</option>
+
+<option>Tools</option>
+
+<option>Electrical</option>
+
+<option>Plumbing</option>
+
+</select>
+
+</div>
+
+<!-- QUANTITY -->
+
+<div>
+
+<label>Quantity</label>
+
+<input
+type="number"
+id="quantity"
+placeholder="0"
+required>
+
+</div>
+
+<!-- COST PRICE -->
+
+<div>
+
+<label>Cost Price (₦)</label>
+
+<input
+type="number"
+id="costPrice"
+placeholder="0"
+required>
+
+</div>
+
+<!-- SELLING PRICE -->
+
+<div>
+
+<label>Selling Price (₦)</label>
+
+<input
+type="number"
+id="sellingPrice"
+placeholder="0"
+required>
+
+</div>
+
+<!-- SUPPLIER -->
+
+<div>
+
+<label>Supplier</label>
+
+<input
+type="text"
+id="supplier"
+placeholder="Supplier Name">
+
+</div>
+
+<!-- DATE RECEIVED -->
+
+<div>
+
+<label>Date Received</label>
+
+<input
+type="date"
+id="dateReceived">
+
+</div>
+
+</div>
+
+<button
+type="submit"
+class="saveBtn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Product
+
+</button>
+
+</form>
+
+</div>
+
+<table id="inventoryTable">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Product Code</th>
+
+<th>Product Name</th>
+
+<th>Category</th>
+
+<th>Qty</th>
+
+<th>Cost Price</th>
+
+<th>Selling Price</th>
+
+<th>Supplier</th>
+
+<th>Date</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>1</td>
+
+<td>TIL001</td>
+
+<td>Royal Floor Tile</td>
+
+<td>Tiles</td>
+
+<td>250</td>
+
+<td>₦4,500</td>
+
+<td>₦5,800</td>
+
+<td>Royal Ceramics</td>
+
+<td>29/07/2026</td>
+
+<td>
+
+<span class="available">
+
+Available
+
+</span>
+
+</td>
+
+<td>
+
+<button class="edit">
+
+<i class="fa-solid fa-pen"></i>
+
+</button>
+
+<button class="delete">
+
+<i class="fa-solid fa-trash"></i>
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>CEM001</td>
+
+<td>Dangote Cement</td>
+
+<td>Cement</td>
+
+<td>35</td>
+
+<td>₦8,000</td>
+
+<td>₦9,500</td>
+
+<td>Dangote</td>
+
+<td>29/07/2026</td>
+
+<td>
+
+<span class="low">
+
+Low Stock
+
+</span>
+
+</td>
+
+<td>
+
+<button class="edit">
+
+<i class="fa-solid fa-pen"></i>
+
+</button>
+
+<button class="delete">
+
+<i class="fa-solid fa-trash"></i>
+
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ===================== SUMMARY ===================== -->
+
+<div class="summary">
+
+<div class="summary-card">
+
+<h3>Total Products</h3>
+
+<p id="totalProducts">2</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Total Quantity</h3>
+
+<p id="totalQuantity">285</p>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Low Stock Items</h3>
+
+<p id="lowStock">1</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="stockin.js"></script>
+
+</body>
+</html>

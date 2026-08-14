@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Kachi POS | Supplier Management</title>
+
+    <link rel="stylesheet" href="suppliers management.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+     SIDEBAR
+========================================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>ONYEKA AND BROS LTD</h2>
+
+    </div>
+
+
+    <ul>
+
+        <li>
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </li>
+
+
+        <li>
+            <i class="fa-solid fa-boxes-stacked"></i>
+            Inventory
+        </li>
+
+
+        <li>
+            <i class="fa-solid fa-cart-shopping"></i>
+            Sales
+        </li>
+
+
+        <li>
+            <i class="fa-solid fa-users"></i>
+            Customers
+        </li>
+
+
+        <li class="active">
+            <i class="fa-solid fa-truck"></i>
+            Suppliers
+        </li>
+
+
+        <li>
+            <i class="fa-solid fa-chart-line"></i>
+            Reports
+        </li>
+
+
+        <li>
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </li>
+
+
+        <li>
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- ==========================================
+     MAIN CONTENT
+========================================== -->
+
+<div class="main">
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div>
+
+            <h1>Supplier Management</h1>
+
+            <p>
+                Manage suppliers and track your stock sources.
+            </p>
+
+        </div>
+
+
+        <button id="addSupplierBtn">
+
+            <i class="fa-solid fa-truck-medical"></i>
+
+            Add Supplier
+
+        </button>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         SUMMARY CARDS
+    ========================================== -->
+
+    <div class="cards">
+
+
+        <!-- TOTAL SUPPLIERS -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-truck"></i>
+
+            <h2 id="totalSuppliers">
+                0
+            </h2>
+
+            <p>
+                Total Suppliers
+            </p>
+
+        </div>
+
+
+
+        <!-- ACTIVE SUPPLIERS -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-user-check"></i>
+
+            <h2 id="activeSuppliers">
+                0
+            </h2>
+
+            <p>
+                Active Suppliers
+            </p>
+
+        </div>
+
+
+
+        <!-- TOTAL PURCHASE -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-money-bill-transfer"></i>
+
+            <h2 id="totalPurchases">
+                ₦0
+            </h2>
+
+            <p>
+                Total Purchases
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         SEARCH
+    ========================================== -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchSupplier"
+            placeholder="Search by Supplier ID, Name or Phone"
+        >
+
+
+        <button type="button">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         SUPPLIER TABLE
+    ========================================== -->
+
+    <div class="table-container">
+
+        <table id="supplierTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Supplier Code</th>
+
+                    <th>Supplier Name</th>
+
+                    <th>Contact Person</th>
+
+                    <th>Phone</th>
+
+                    <th>Email</th>
+
+                    <th>Address</th>
+
+                    <th>Products Supplied</th>
+
+                    <th>Date Registered</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td colspan="10"
+                        style="text-align:center; padding:30px;">
+
+                        No Suppliers Found
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     ADD SUPPLIER MODAL
+========================================== -->
+
+<div class="modal" id="supplierModal">
+
+
+    <div class="modal-content">
+
+
+        <h2>
+            Add Supplier
+        </h2>
+
+
+        <form id="supplierForm">
+
+
+            <!-- SUPPLIER NAME -->
+
+            <input
+                type="text"
+                id="supplierName"
+                placeholder="Supplier / Company Name"
+                required
+            >
+
+
+            <!-- CONTACT PERSON -->
+
+            <input
+                type="text"
+                id="contactPerson"
+                placeholder="Contact Person"
+                required
+            >
+
+
+            <!-- PHONE -->
+
+            <input
+                type="text"
+                id="supplierPhone"
+                placeholder="Phone Number"
+                required
+            >
+
+
+            <!-- EMAIL -->
+
+            <input
+                type="email"
+                id="supplierEmail"
+                placeholder="Email Address"
+            >
+
+
+            <!-- ADDRESS -->
+
+            <input
+                type="text"
+                id="supplierAddress"
+                placeholder="Business Address"
+            >
+
+
+            <!-- PRODUCTS -->
+
+            <input
+                type="text"
+                id="productsSupplied"
+                placeholder="Products Supplied"
+            >
+
+
+            <!-- MODAL BUTTONS -->
+
+            <div class="modal-buttons">
+
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Supplier
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="closeSupplierModal">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="suppliers management.js"></script>
+
+</body>
+
+</html>

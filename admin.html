@@ -1,0 +1,1577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ONYEKA AND BROS LTD - Admin Panel</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-store"></i>
+        </div>
+
+        <div class="logo-text">
+
+            <h2>ONYEKA AND BROS LTD</h2>
+
+            <span>TILING COMPANY</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-menu">
+
+        <button
+            class="nav-item active"
+            data-page="overview"
+        >
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            <span>Overview</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="products"
+        >
+
+            <i class="fa-solid fa-box-open"></i>
+
+            <span>Product Management</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="users"
+        >
+
+            <i class="fa-solid fa-users"></i>
+
+            <span>User Management</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="activity"
+        >
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <span>Activity Logs</span>
+
+        </button>
+
+    </nav>
+
+
+    <!-- BOTTOM MENU -->
+
+    <div class="sidebar-bottom">
+
+        <button
+            class="nav-item"
+            onclick="window.location.href='dashboard.html'"
+        >
+
+            <i class="fa-solid fa-gauge-high"></i>
+
+            <span>Dashboard</span>
+
+        </button>
+
+        <button
+            class="nav-item"
+            onclick="window.location.href='inventory/stockin.html'"
+        >
+
+            <i class="fa-solid fa-box-open"></i>
+
+            <span>Inventory</span>
+
+        </button>
+
+        <button
+            class="nav-item"
+            onclick="window.location.href='inventory/sales.html'"
+        >
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span>Sales</span>
+
+        </button>
+
+        <button
+            class="nav-item"
+            onclick="window.location.href='settings.html'"
+        >
+
+            <i class="fa-solid fa-gear"></i>
+
+            <span>Settings</span>
+
+        </button>
+
+        <button
+            class="nav-item"
+            onclick="window.location.href='place%20order.html'"
+        >
+
+            <i class="fa-solid fa-receipt"></i>
+
+            <span>Place Order</span>
+
+        </button>
+
+        <button
+            class="nav-item logout"
+            onclick="logout()"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- TOP HEADER -->
+
+    <header class="top-header">
+
+        <div class="header-title">
+
+            <h1 id="pageTitle">
+                Admin Overview
+            </h1>
+
+            <p id="pageSubtitle">
+                Manage products, users and system activities.
+            </p>
+
+        </div>
+
+
+        <!-- ADMIN PROFILE -->
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+
+            <div class="admin-details">
+
+                <strong>
+                    Administrator
+                </strong>
+
+                <span>
+                    Super Admin
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         OVERVIEW PAGE
+    ================================================= -->
+
+    <section
+        class="page-section active"
+        id="overviewPage"
+    >
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+
+            <!-- PRODUCTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-box"></i>
+
+                </div>
+
+
+                <div class="stat-information">
+
+                    <span>
+                        Total Products
+                    </span>
+
+                    <h2 id="totalProducts">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- USERS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+
+                <div class="stat-information">
+
+                    <span>
+                        Total Users
+                    </span>
+
+                    <h2 id="totalUsers">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ONLINE PRODUCTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                </div>
+
+
+                <div class="stat-information">
+
+                    <span>
+                        Online Products
+                    </span>
+
+                    <h2 id="onlineProducts">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- LOW STOCK -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon warning">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+
+                <div class="stat-information">
+
+                    <span>
+                        Low Stock
+                    </span>
+
+                    <h2 id="lowStock">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="content-grid">
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Quick Actions
+                        </h2>
+
+                        <p>
+                            Quickly manage your system.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+
+                    <button
+                        class="quick-action"
+                        onclick="openProductModal()"
+                    >
+
+                        <i class="fa-solid fa-box-open"></i>
+
+                        <span>
+                            Add Product
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="quick-action"
+                        onclick="openUserModal()"
+                    >
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        <span>
+                            Add User
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="quick-action"
+                        onclick="showPage('products')"
+                    >
+
+                        <i class="fa-solid fa-boxes-stacked"></i>
+
+                        <span>
+                            Manage Products
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="quick-action"
+                        onclick="showPage('users')"
+                    >
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <span>
+                            Manage Users
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Recent Activity
+                        </h2>
+
+                        <p>
+                            Latest system activities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="recentActivity"
+                    class="recent-activity"
+                >
+
+                    <p class="empty-message">
+                        No activity recorded yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PRODUCT MANAGEMENT PAGE
+    ================================================= -->
+
+    <section
+        class="page-section"
+        id="productsPage"
+    >
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Product Management
+                </h2>
+
+                <p>
+                    Add, edit, delete and manage products.
+                </p>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="openProductModal()"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add New Product
+
+            </button>
+
+        </div>
+
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="toolbar">
+
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="productSearch"
+                    placeholder="Search product code or name..."
+                >
+
+            </div>
+
+
+            <select id="categoryFilter">
+
+                <option value="all">
+                    All Categories
+                </option>
+
+                <option value="Tiles">
+                    Tiles
+                </option>
+
+                <option value="Cement">
+                    Cement
+                </option>
+
+                <option value="Paint">
+                    Paint
+                </option>
+
+                <option value="Plumbing">
+                    Plumbing
+                </option>
+
+                <option value="Electrical">
+                    Electrical
+                </option>
+
+                <option value="Building Materials">
+                    Building Materials
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- PRODUCT TABLE -->
+
+        <div class="table-card">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                #
+                            </th>
+
+                            <th>
+                                Picture
+                            </th>
+
+                            <th>
+                                Product Code
+                            </th>
+
+                            <th>
+                                Product Name
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Supplier
+                            </th>
+
+                            <th>
+                                Cost Price
+                            </th>
+
+                            <th>
+                                Selling Price
+                            </th>
+
+                            <th>
+                                Stock
+                            </th>
+
+                            <th>
+                                Online
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="productsTable">
+
+                        <!-- Products will be added with JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         USER MANAGEMENT PAGE
+    ================================================= -->
+
+    <section
+        class="page-section"
+        id="usersPage"
+    >
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    User Management
+                </h2>
+
+                <p>
+                    Create and manage staff and administrator accounts.
+                </p>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="openUserModal()"
+            >
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Add New User
+
+            </button>
+
+        </div>
+
+
+
+        <!-- USER SEARCH -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="userSearch"
+                    placeholder="Search users..."
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- USER TABLE -->
+
+        <div class="table-card">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                User Code
+                            </th>
+
+                            <th>
+                                Full Name
+                            </th>
+
+                            <th>
+                                Username
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Phone
+                            </th>
+
+                            <th>
+                                Role
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="usersTable">
+
+                        <!-- Users will be added with JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ACTIVITY LOG PAGE
+    ================================================= -->
+
+    <section
+        class="page-section"
+        id="activityPage"
+    >
+
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Activity Logs
+                </h2>
+
+                <p>
+                    Track activities performed by administrators.
+                </p>
+
+            </div>
+
+
+            <button
+                class="secondary-btn"
+                onclick="clearActivities()"
+            >
+
+                <i class="fa-solid fa-trash"></i>
+
+                Clear Logs
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="activity-list"
+            id="activityList"
+        >
+
+            <!-- Activities will appear here -->
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     PRODUCT MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="productModal"
+>
+
+
+    <div class="modal-content large-modal">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="productModalTitle">
+                    Add New Product
+                </h2>
+
+                <p>
+                    Enter the product details below.
+                </p>
+
+            </div>
+
+
+            <button
+                class="close-btn"
+                onclick="closeProductModal()"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- PRODUCT FORM -->
+
+        <form id="productForm">
+
+
+            <div class="form-grid">
+
+
+                <!-- PRODUCT CODE -->
+
+                <div class="form-group">
+
+                    <label for="productCode">
+                        Product Code *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productCode"
+                        placeholder="Example: TILE001"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PRODUCT NAME -->
+
+                <div class="form-group">
+
+                    <label for="productName">
+                        Product Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="Enter product name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CATEGORY -->
+
+                <div class="form-group">
+
+                    <label for="productCategory">
+                        Category *
+                    </label>
+
+                    <select
+                        id="productCategory"
+                        required
+                    >
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        <option value="Tiles">
+                            Tiles
+                        </option>
+
+                        <option value="Cement">
+                            Cement
+                        </option>
+
+                        <option value="Paint">
+                            Paint
+                        </option>
+
+                        <option value="Plumbing">
+                            Plumbing
+                        </option>
+
+                        <option value="Electrical">
+                            Electrical
+                        </option>
+
+                        <option value="Building Materials">
+                            Building Materials
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- SUPPLIER -->
+
+                <div class="form-group">
+
+                    <label for="productSupplier">
+                        Supplier
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productSupplier"
+                        placeholder="Enter supplier name"
+                    >
+
+                </div>
+
+
+
+                <!-- COST PRICE -->
+
+                <div class="form-group">
+
+                    <label for="costPrice">
+                        Cost Price (₦)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="costPrice"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                    >
+
+                </div>
+
+
+
+                <!-- SELLING PRICE -->
+
+                <div class="form-group">
+
+                    <label for="sellingPrice">
+                        Selling Price (₦) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="sellingPrice"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- QUANTITY -->
+
+                <div class="form-group">
+
+                    <label for="productQuantity">
+                        Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="productQuantity"
+                        min="0"
+                        value="0"
+                    >
+
+                </div>
+
+
+
+                <!-- REORDER LEVEL -->
+
+                <div class="form-group">
+
+                    <label for="reorderLevel">
+                        Reorder Level
+                    </label>
+
+                    <input
+                        type="number"
+                        id="reorderLevel"
+                        min="0"
+                        value="5"
+                    >
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PRODUCT IMAGE UPLOAD
+                ================================================= -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Product Picture
+                    </label>
+
+
+                    <div class="upload-area">
+
+                        <input
+                            type="file"
+                            id="productImage"
+                            accept="image/png,image/jpeg,image/jpg,image/webp"
+                            hidden
+                        >
+
+
+                        <label
+                            for="productImage"
+                            class="upload-label"
+                        >
+
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                            <strong>
+                                Upload Product Picture
+                            </strong>
+
+                            <span>
+                                PNG, JPG, JPEG or WEBP
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- IMAGE PREVIEW -->
+
+                    <div
+                        id="imagePreview"
+                        class="media-preview"
+                    >
+
+                        <!-- Image preview appears here -->
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PRODUCT VIDEO UPLOAD
+                ================================================= -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Product Video
+                    </label>
+
+
+                    <div class="upload-area">
+
+                        <input
+                            type="file"
+                            id="productVideo"
+                            accept="video/mp4,video/webm,video/ogg"
+                            hidden
+                        >
+
+
+                        <label
+                            for="productVideo"
+                            class="upload-label"
+                        >
+
+                            <i class="fa-solid fa-video"></i>
+
+                            <strong>
+                                Upload Product Video
+                            </strong>
+
+                            <span>
+                                MP4, WEBM or OGG
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- VIDEO PREVIEW -->
+
+                    <div
+                        id="videoPreview"
+                        class="media-preview"
+                    >
+
+                        <!-- Video preview appears here -->
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group full">
+
+                    <label for="productDescription">
+                        Product Description
+                    </label>
+
+                    <textarea
+                        id="productDescription"
+                        rows="5"
+                        placeholder="Enter a description of the product..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ONLINE SETTINGS -->
+
+            <div class="online-settings">
+
+                <h3>
+                    <i class="fa-solid fa-globe"></i>
+
+                    Online Store Settings
+                </h3>
+
+
+                <!-- PUBLISH ONLINE -->
+
+                <label class="check-row">
+
+                    <input
+                        type="checkbox"
+                        id="publishOnline"
+                    >
+
+                    <div>
+
+                        <strong>
+                            Publish Product Online
+                        </strong>
+
+                        <small>
+                            Customers will be able to see this product.
+                        </small>
+
+                    </div>
+
+                </label>
+
+
+                <!-- PRODUCT AVAILABLE -->
+
+                <label class="check-row">
+
+                    <input
+                        type="checkbox"
+                        id="productAvailable"
+                        checked
+                    >
+
+                    <div>
+
+                        <strong>
+                            Product Available
+                        </strong>
+
+                        <small>
+                            Allow this product to be sold.
+                        </small>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+
+
+            <!-- FORM BUTTONS -->
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeProductModal()"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-box"></i>
+
+                    Save Product
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     USER MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="userModal"
+>
+
+
+    <div class="modal-content">
+
+
+        <!-- HEADER -->
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="userModalTitle">
+                    Add New User
+                </h2>
+
+                <p>
+                    Create a staff or administrator account.
+                </p>
+
+            </div>
+
+
+            <button
+                class="close-btn"
+                onclick="closeUserModal()"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- USER FORM -->
+
+        <form id="userForm">
+
+
+            <div class="form-grid">
+
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label for="userFullName">
+                        Full Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userFullName"
+                        placeholder="Enter full name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="userUsername">
+                        Username *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userUsername"
+                        placeholder="Enter username"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="userEmail">
+                        Email *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="userEmail"
+                        placeholder="Enter email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="userPhone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="userPhone"
+                        placeholder="Enter phone number"
+                    >
+
+                </div>
+
+
+
+                <!-- ROLE -->
+
+                <div class="form-group">
+
+                    <label for="userRole">
+                        User Role
+                    </label>
+
+                    <select id="userRole">
+
+                        <option value="Cashier">
+                            Cashier
+                        </option>
+
+                        <option value="Inventory Manager">
+                            Inventory Manager
+                        </option>
+
+                        <option value="Manager">
+                            Manager
+                        </option>
+
+                        <option value="Admin">
+                            Admin
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                <div class="form-group">
+
+                    <label for="userStatus">
+                        Account Status
+                    </label>
+
+                    <select id="userStatus">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group full">
+
+                    <label for="userPassword">
+                        Password *
+                    </label>
+
+                    <input
+                        type="password"
+                        id="userPassword"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- USER ACTIONS -->
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeUserModal()"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Save User
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="admin.js"></script>
+
+</body>
+
+</html>
+

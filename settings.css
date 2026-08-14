@@ -1,0 +1,644 @@
+/* ==========================================
+   KACHI POS
+   SETTINGS.CSS - PART 2A
+   NEON LIME + VIOLET INK
+========================================== */
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
+
+body {
+    min-height: 100vh;
+
+    background: #090611;
+
+    color: #ffffff;
+
+    overflow-x: hidden;
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #14081f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b7ff00;
+
+    border-radius: 20px;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 260px;
+    height: 100vh;
+
+    padding: 25px;
+
+    background: #14081f;
+
+    border-right: 2px solid #9b00ff;
+
+    box-shadow:
+        0 0 25px rgba(155, 0, 255, 0.3);
+
+    z-index: 1000;
+}
+
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+
+.logo h2 {
+    color: #b7ff00;
+
+    font-size: 28px;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 10px #b7ff00,
+        0 0 25px #b7ff00;
+}
+
+
+/* ==========================================
+   SIDEBAR MENU
+========================================== */
+
+.sidebar ul {
+    list-style: none;
+}
+
+
+.sidebar li {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.sidebar li i {
+    width: 22px;
+
+    font-size: 16px;
+}
+
+
+.sidebar li:hover {
+    background: #b7ff00;
+
+    color: #111;
+
+    transform: translateX(6px);
+
+    box-shadow:
+        0 0 15px rgba(183, 255, 0, 0.5);
+}
+
+
+.sidebar li.active {
+    background: #9b00ff;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 15px #9b00ff;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main {
+    margin-left: 260px;
+
+    width: calc(100% - 260px);
+
+    min-height: 100vh;
+
+    padding: 35px;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    margin-bottom: 30px;
+}
+
+
+header h1 {
+    color: #b7ff00;
+
+    font-size: 32px;
+
+    text-shadow:
+        0 0 10px #b7ff00;
+}
+
+
+header p {
+    margin-top: 7px;
+
+    color: #aaa;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   SETTINGS LAYOUT
+========================================== */
+
+.settings-layout {
+    display: grid;
+
+    grid-template-columns: 250px 1fr;
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* ==========================================
+   SETTINGS MENU
+========================================== */
+
+.settings-menu {
+    background: #171022;
+
+    border: 2px solid #9b00ff;
+
+    border-radius: 18px;
+
+    padding: 15px;
+
+    box-shadow:
+        0 0 18px rgba(155, 0, 255, 0.2);
+}
+
+
+.settings-tab {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    margin-bottom: 8px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #ccc;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.settings-tab:last-child {
+    margin-bottom: 0;
+}
+
+
+.settings-tab i {
+    width: 22px;
+
+    color: #b7ff00;
+}
+
+
+.settings-tab:hover {
+    background: #241738;
+
+    color: #ffffff;
+
+    transform: translateX(4px);
+}
+
+
+.settings-tab.active {
+    background: #9b00ff;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 12px rgba(155, 0, 255, 0.6);
+}
+
+
+.settings-tab.active i {
+    color: #b7ff00;
+}
+
+
+/* ==========================================
+   SETTINGS CONTENT
+========================================== */
+
+.settings-content {
+    background: #171022;
+
+    border: 2px solid #9b00ff;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    min-height: 550px;
+
+    box-shadow:
+        0 0 18px rgba(155, 0, 255, 0.2);
+}
+
+
+/* ==========================================
+   SETTINGS SECTION
+========================================== */
+
+.settings-section {
+    display: none;
+
+    animation: sectionOpen 0.35s ease;
+}
+
+
+.settings-section.active {
+    display: block;
+}
+
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.section-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding-bottom: 22px;
+
+    margin-bottom: 25px;
+
+    border-bottom:
+        1px solid rgba(155, 0, 255, 0.4);
+}
+
+
+.section-header h2 {
+    color: #b7ff00;
+
+    font-size: 22px;
+
+    text-shadow:
+        0 0 8px rgba(183, 255, 0, 0.6);
+}
+
+
+.section-header p {
+    margin-top: 5px;
+
+    color: #999;
+
+    font-size: 13px;
+}
+
+
+.section-header > i {
+    color: #9b00ff;
+
+    font-size: 35px;
+
+    text-shadow:
+        0 0 15px #9b00ff;
+}
+
+
+/* ==========================================
+   FORM GRID
+========================================== */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+/* ==========================================
+   FORM GROUP
+========================================== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group.full-width {
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   LABEL
+========================================== */
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #ddd;
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 14px 15px;
+
+    border: 2px solid #64209a;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #100b19;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #666;
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #b7ff00;
+
+    box-shadow:
+        0 0 12px rgba(183, 255, 0, 0.3);
+}
+
+
+/* ==========================================
+   SELECT OPTIONS
+========================================== */
+
+.form-group select option {
+    background: #171022;
+
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   TEXTAREA
+========================================== */
+
+.form-group textarea {
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+
+/* ==========================================
+   SUB TITLE
+========================================== */
+
+.sub-title {
+    margin: 25px 0 15px;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    border-left: 4px solid #b7ff00;
+
+    padding-left: 10px;
+}
+
+
+/* ==========================================
+   CHECKBOX GROUP
+========================================== */
+
+.checkbox-group {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin: 20px 0 25px;
+}
+
+
+.checkbox-group label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px;
+
+    background: #100b19;
+
+    border: 1px solid #64209a;
+
+    border-radius: 10px;
+
+    color: #ccc;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.checkbox-group label:hover {
+    border-color: #b7ff00;
+
+    color: #ffffff;
+}
+
+
+.checkbox-group input {
+    width: 17px;
+
+    height: 17px;
+
+    accent-color: #b7ff00;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   SAVE BUTTON
+========================================== */
+
+.save-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 22px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background: #b7ff00;
+
+    color: #111;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px rgba(183, 255, 0, 0.45);
+
+    transition: 0.3s;
+}
+
+
+.save-btn:hover {
+    background: #9b00ff;
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 18px #9b00ff;
+}
+
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes sectionOpen {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}

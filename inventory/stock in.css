@@ -1,0 +1,907 @@
+/* ==========================================
+   KACHI POS INVENTORY
+   inventory.css (Part 2A)
+========================================== */
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#090611;
+    color:#ffffff;
+    display:flex;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#12081f;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#b7ff00;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#d4ff4d;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar{
+
+    width:260px;
+    height:100vh;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    background:#13081f;
+
+    border-right:2px solid #9b00ff;
+
+    padding:25px;
+
+    z-index:999;
+
+    box-shadow:0 0 25px rgba(155,0,255,.35);
+
+}
+
+/* ---------- LOGO ---------- */
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:45px;
+
+}
+
+.logo h2{
+
+    color:#b7ff00;
+
+    font-size:30px;
+
+    letter-spacing:2px;
+
+    text-shadow:
+
+    0 0 10px #b7ff00,
+
+    0 0 20px #b7ff00,
+
+    0 0 35px #b7ff00;
+
+}
+
+/* ---------- MENU ---------- */
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar li{
+
+    margin-bottom:12px;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    font-size:15px;
+
+}
+
+.sidebar li i{
+
+    margin-right:12px;
+
+    width:22px;
+
+    text-align:center;
+
+}
+
+.sidebar li:hover{
+
+    background:#b7ff00;
+
+    color:#111;
+
+    transform:translateX(8px);
+
+    box-shadow:0 0 15px #b7ff00;
+
+}
+
+.sidebar .active{
+
+    background:#9b00ff;
+
+    color:#fff;
+
+    box-shadow:
+
+    0 0 10px #9b00ff,
+
+    0 0 25px #9b00ff;
+
+}
+
+/* ---------- MAIN ---------- */
+
+.main{
+
+    margin-left:260px;
+
+    width:calc(100% - 260px);
+
+    padding:35px;
+
+}
+
+/* ---------- HEADER ---------- */
+
+header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+header h1{
+
+    color:#b7ff00;
+
+    font-size:36px;
+
+    text-shadow:
+
+    0 0 10px #b7ff00;
+
+}
+
+header p{
+
+    color:#cccccc;
+
+    margin-top:8px;
+
+}
+
+/* ---------- BUTTON ---------- */
+
+.stockBtn{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    background:#b7ff00;
+
+    color:#111;
+
+    padding:15px 28px;
+
+    border-radius:12px;
+
+    font-weight:700;
+
+    font-size:15px;
+
+    transition:.35s;
+
+    box-shadow:
+
+    0 0 18px #b7ff00;
+
+}
+
+.stockBtn i{
+
+    margin-right:8px;
+
+}
+
+.stockBtn:hover{
+
+    background:#9b00ff;
+
+    color:#fff;
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+    0 0 20px #9b00ff,
+
+    0 0 40px #9b00ff;
+
+}
+
+/* ---------- SEARCH ---------- */
+
+.search-box{
+
+    position:relative;
+
+    margin-bottom:30px;
+
+}
+
+.search-box input{
+
+    width:100%;
+
+    padding:18px 55px 18px 20px;
+
+    border-radius:14px;
+
+    border:2px solid #9b00ff;
+
+    background:#181125;
+
+    color:#fff;
+
+    outline:none;
+
+    font-size:16px;
+
+    transition:.35s;
+
+}
+
+.search-box input:focus{
+
+    border-color:#b7ff00;
+
+    box-shadow:
+
+    0 0 15px #b7ff00;
+
+}
+
+.search-box input::placeholder{
+
+    color:#888;
+
+}
+
+.search-box i{
+
+    position:absolute;
+
+    right:20px;
+
+    top:19px;
+
+    color:#b7ff00;
+
+    font-size:18px;
+
+}
+
+/* ---------- FORM CARD ---------- */
+
+.form-card{
+
+    background:#171022;
+
+    border:2px solid #9b00ff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    margin-bottom:35px;
+
+    box-shadow:
+
+    0 0 18px rgba(155,0,255,.25);
+
+}
+
+.form-card h2{
+
+    color:#b7ff00;
+
+    margin-bottom:30px;
+
+}
+
+/* ---------- GRID ---------- */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:22px;
+
+}
+
+/* ---------- LABEL ---------- */
+
+.grid label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:#b7ff00;
+
+    font-size:14px;
+
+}
+
+/* ---------- INPUT ---------- */
+
+.grid input,
+.grid select{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    border:2px solid #9b00ff;
+
+    background:#120d1d;
+
+    color:#fff;
+
+    outline:none;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.grid input:focus,
+.grid select:focus{
+
+    border-color:#b7ff00;
+
+    box-shadow:
+
+    0 0 12px #b7ff00;
+
+}
+
+.grid select{
+
+    cursor:pointer;
+
+}
+
+/* ---------- SAVE BUTTON ---------- */
+
+.saveBtn{
+
+    margin-top:30px;
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#b7ff00;
+
+    color:#111;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+
+    0 0 20px #b7ff00;
+
+}
+
+.saveBtn:hover{
+
+    background:#9b00ff;
+
+    color:#fff;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+
+    0 0 25px #9b00ff,
+
+    0 0 45px #9b00ff;
+
+}
+
+.saveBtn i{
+
+    margin-right:10px;
+
+}
+/* ==========================================
+   inventory.css (Part 2B)
+   TABLE • SUMMARY • RESPONSIVE
+========================================== */
+
+/* ---------- TABLE CARD ---------- */
+
+.table-card{
+
+    background:#171022;
+
+    border:2px solid #9b00ff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    margin-bottom:35px;
+
+    overflow-x:auto;
+
+    box-shadow:
+    0 0 18px rgba(155,0,255,.25);
+
+}
+
+/* ---------- TABLE HEADER ---------- */
+
+.table-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.table-header h2{
+
+    color:#b7ff00;
+
+    font-size:26px;
+
+}
+
+.table-header button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    background:#9b00ff;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.table-header button:hover{
+
+    background:#b7ff00;
+
+    color:#111;
+
+    box-shadow:0 0 15px #b7ff00;
+
+}
+
+/* ---------- TABLE ---------- */
+
+table{
+
+    width:100%;
+
+    min-width:1200px;
+
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#9b00ff;
+
+}
+
+thead th{
+
+    padding:18px;
+
+    text-align:left;
+
+    color:white;
+
+    font-size:15px;
+
+    letter-spacing:.5px;
+
+}
+
+tbody tr{
+
+    transition:.3s;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+tbody tr:hover{
+
+    background:#241738;
+
+}
+
+tbody td{
+
+    padding:18px;
+
+    color:#e7e7e7;
+
+}
+
+/* ---------- STATUS ---------- */
+
+.available{
+
+    background:#b7ff00;
+
+    color:#111;
+
+    padding:6px 14px;
+
+    border-radius:25px;
+
+    font-weight:600;
+
+    display:inline-block;
+
+}
+
+.low{
+
+    background:#ff9800;
+
+    color:#fff;
+
+    padding:6px 14px;
+
+    border-radius:25px;
+
+    font-weight:600;
+
+    display:inline-block;
+
+}
+
+.out{
+
+    background:#ff3b3b;
+
+    color:#fff;
+
+    padding:6px 14px;
+
+    border-radius:25px;
+
+    font-weight:600;
+
+    display:inline-block;
+
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+
+.edit,
+.delete{
+
+    border:none;
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    margin-right:6px;
+
+}
+
+.edit{
+
+    background:#b7ff00;
+
+    color:#111;
+
+}
+
+.edit:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 15px #b7ff00;
+
+}
+
+.delete{
+
+    background:#ff3b3b;
+
+    color:white;
+
+}
+
+.delete:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 15px #ff3b3b;
+
+}
+
+/* ---------- SUMMARY ---------- */
+
+.summary{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.summary-card{
+
+    background:#171022;
+
+    border:2px solid #9b00ff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.summary-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 0 20px #b7ff00;
+
+}
+
+.summary-card h3{
+
+    color:#b7ff00;
+
+    margin-bottom:15px;
+
+    font-size:18px;
+
+}
+
+.summary-card p{
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    color:white;
+
+}
+
+/* ---------- ANIMATION ---------- */
+
+.form-card,
+.table-card,
+.summary-card{
+
+    animation:fadeUp .6s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ---------- INPUT AUTOFILL ---------- */
+
+input:-webkit-autofill{
+
+    -webkit-box-shadow:0 0 0 1000px #120d1d inset;
+
+    -webkit-text-fill-color:white;
+
+}
+
+/* ---------- FOCUS ---------- */
+
+button:focus,
+input:focus,
+select:focus{
+
+    outline:none;
+
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:1100px){
+
+    .sidebar{
+
+        width:90px;
+
+    }
+
+    .logo h2{
+
+        display:none;
+
+    }
+
+    .sidebar li{
+
+        text-align:center;
+
+        font-size:0;
+
+    }
+
+    .sidebar li i{
+
+        margin:0;
+
+        font-size:20px;
+
+    }
+
+    .main{
+
+        margin-left:90px;
+
+        width:calc(100% - 90px);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+    .stockBtn{
+
+        width:100%;
+
+    }
+
+    .grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .summary{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    .main{
+
+        padding:20px;
+
+    }
+
+    header h1{
+
+        font-size:28px;
+
+    }
+
+    .form-card,
+    .table-card{
+
+        padding:20px;
+
+    }
+
+}

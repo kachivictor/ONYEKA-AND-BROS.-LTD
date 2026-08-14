@@ -1,0 +1,345 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+    }
+    
+    body{
+    
+    display:flex;
+    background:#090611;
+    color:white;
+    
+    }
+    
+    .sidebar{
+    
+    width:250px;
+    height:100vh;
+    
+    background:#14071f;
+    
+    border-right:2px solid #a000ff;
+    
+    padding:20px;
+    
+    position:fixed;
+    
+    }
+    
+    .logo{
+    
+    text-align:center;
+    margin-bottom:40px;
+    
+    }
+    
+    .logo h2{
+    
+    color:#b7ff00;
+    
+    text-shadow:0 0 15px #b7ff00;
+    
+    }
+    
+    .sidebar ul{
+    
+    list-style:none;
+    
+    }
+    
+    .sidebar li{
+    
+    padding:15px;
+    
+    margin:10px 0;
+    
+    border-radius:10px;
+    
+    cursor:pointer;
+    
+    transition:.3s;
+    
+    }
+    
+    .sidebar li i{
+    
+    margin-right:10px;
+    
+    }
+    
+    .sidebar li:hover,
+    .sidebar .active{
+    
+    background:#b7ff00;
+    
+    color:#111;
+    
+    box-shadow:0 0 15px #b7ff00;
+    
+    }
+    
+    .main{
+    
+    margin-left:250px;
+    
+    width:calc(100% - 250px);
+    
+    padding:30px;
+    
+    }
+    
+    header{
+    
+    display:flex;
+    
+    justify-content:space-between;
+    
+    align-items:center;
+    
+    margin-bottom:30px;
+    
+    }
+    
+    header h1{
+    
+    color:#b7ff00;
+    
+    }
+    
+    .profile{
+    
+    width:55px;
+    
+    height:55px;
+    
+    border-radius:50%;
+    
+    background:#8a2be2;
+    
+    display:flex;
+    
+    justify-content:center;
+    
+    align-items:center;
+    
+    font-size:25px;
+    
+    box-shadow:0 0 20px #8a2be2;
+    
+    }
+    
+    .cards{
+    
+    display:grid;
+    
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    
+    gap:20px;
+    
+    }
+    
+    .card{
+    
+    background:#181125;
+    
+    padding:25px;
+    
+    border-radius:15px;
+    
+    border:2px solid #8a2be2;
+    
+    text-align:center;
+    
+    transition:.3s;
+    
+    }
+    
+    .card:hover{
+    
+    transform:translateY(-5px);
+    
+    box-shadow:0 0 25px #b7ff00;
+    
+    }
+    
+    .card i{
+    
+    font-size:40px;
+    
+    margin-bottom:15px;
+    
+    color:#b7ff00;
+    
+    }
+    
+    .card h2{
+    
+    margin-bottom:10px;
+    
+    font-size:30px;
+    
+    }
+    
+    .actions{
+    
+    margin:35px 0;
+    
+    display:flex;
+    
+    flex-wrap:wrap;
+    
+    gap:20px;
+    
+    }
+    
+    .actions button{
+    
+    padding:15px 30px;
+    
+    background:#b7ff00;
+    
+    border:none;
+    
+    border-radius:10px;
+    
+    font-weight:bold;
+    
+    cursor:pointer;
+    
+    transition:.3s;
+    
+    }
+    
+    .actions button:hover{
+    
+    background:#8a2be2;
+    
+    color:white;
+    
+    box-shadow:0 0 20px #8a2be2;
+    
+    }
+    
+    .table-section{
+    
+    background:#181125;
+    
+    padding:25px;
+    
+    border-radius:15px;
+    
+    border:2px solid #8a2be2;
+    
+    }
+    
+    .table-section h2{
+    
+    margin-bottom:20px;
+    
+    color:#b7ff00;
+    
+    }
+    
+    table{
+    
+    width:100%;
+    
+    border-collapse:collapse;
+    
+    }
+    
+    th,td{
+    
+    padding:15px;
+    
+    text-align:left;
+    
+    }
+    
+    th{
+    
+    background:#8a2be2;
+    
+    }
+    
+    tr:nth-child(even){
+    
+    background:#221733;
+    
+    }
+    
+    .paid{
+    
+    color:#b7ff00;
+    
+    font-weight:bold;
+    
+    }
+    
+    .pending{
+    
+    color:orange;
+    
+    font-weight:bold;
+    
+    }
+    
+    @media(max-width:900px){
+    
+    .sidebar{
+    
+    width:80px;
+    
+    }
+    
+    .sidebar h2{
+    
+    display:none;
+    
+    }
+    
+    .sidebar li{
+    
+    text-align:center;
+    
+    }
+    
+    .sidebar li i{
+    
+    margin:0;
+    
+    }
+    
+    .sidebar li{
+    
+    font-size:0;
+    
+    }
+    
+    .sidebar li i{
+    
+    font-size:20px;
+    
+    }
+    
+    .main{
+    
+    margin-left:80px;
+    
+    width:calc(100% - 80px);
+    
+    }
+    
+    }
+    
+    @media(max-width:700px){
+    
+    .actions{
+    
+    flex-direction:column;
+    
+    }
+    
+    }

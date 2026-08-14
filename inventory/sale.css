@@ -1,0 +1,783 @@
+/* ==========================================
+   KACHI POS SYSTEM
+   sales.css (Part 2A)
+========================================== */
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#090611;
+    color:#ffffff;
+    display:flex;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#14081f;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#b7ff00;
+    border-radius:20px;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar{
+
+    width:260px;
+    height:100vh;
+
+    position:fixed;
+    left:0;
+    top:0;
+
+    background:#14081f;
+
+    border-right:2px solid #9b00ff;
+
+    padding:25px;
+
+    box-shadow:0 0 20px rgba(155,0,255,.3);
+
+}
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:45px;
+
+}
+
+.logo h2{
+
+    color:#b7ff00;
+
+    font-size:30px;
+
+    letter-spacing:2px;
+
+    text-shadow:
+
+    0 0 10px #b7ff00,
+
+    0 0 25px #b7ff00;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar li{
+
+    padding:16px;
+
+    margin-bottom:12px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.sidebar li i{
+
+    margin-right:10px;
+
+}
+
+.sidebar li:hover{
+
+    background:#b7ff00;
+
+    color:#111;
+
+    transform:translateX(8px);
+
+}
+
+.sidebar .active{
+
+    background:#9b00ff;
+
+    box-shadow:
+
+    0 0 15px #9b00ff;
+
+}
+
+/* ---------- MAIN ---------- */
+
+.main{
+
+    margin-left:260px;
+
+    width:calc(100% - 260px);
+
+    padding:35px;
+
+}
+
+/* ---------- HEADER ---------- */
+
+header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+header h1{
+
+    color:#b7ff00;
+
+    font-size:34px;
+
+    text-shadow:0 0 10px #b7ff00;
+
+}
+
+header p{
+
+    margin-top:6px;
+
+    color:#cfcfcf;
+
+}
+
+.cashier{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    background:#171022;
+
+    border:2px solid #9b00ff;
+
+    border-radius:15px;
+
+    padding:12px 18px;
+
+}
+
+.cashier i{
+
+    color:#b7ff00;
+
+}
+
+/* ---------- POS LAYOUT ---------- */
+
+.pos-container{
+
+    display:grid;
+
+    grid-template-columns:1fr 1.2fr;
+
+    gap:25px;
+
+}
+
+/* ---------- CARDS ---------- */
+
+.card{
+
+    background:#171022;
+
+    border:2px solid #9b00ff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    box-shadow:
+
+    0 0 15px rgba(155,0,255,.25);
+
+}
+
+.card h2{
+
+    color:#b7ff00;
+
+    margin-bottom:20px;
+
+}
+
+/* ---------- INPUTS ---------- */
+
+.card input,
+.card select{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:8px;
+    margin-bottom:18px;
+
+    background:#120d1d;
+
+    border:2px solid #9b00ff;
+
+    border-radius:12px;
+
+    color:white;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.card input:focus,
+.card select:focus{
+
+    border-color:#b7ff00;
+
+    box-shadow:
+
+    0 0 10px #b7ff00;
+
+}
+
+/* ---------- PRODUCT DISPLAY ---------- */
+
+#productResult{
+
+    min-height:130px;
+
+    border:2px dashed #9b00ff;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    margin:20px 0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:#cccccc;
+
+}
+
+/* ---------- QUANTITY ---------- */
+
+.quantity-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:20px;
+
+}
+
+.quantity-box label{
+
+    color:#b7ff00;
+
+    font-weight:600;
+
+}
+
+.quantity-box input{
+
+    width:100px;
+
+    margin:0;
+
+}
+
+/* ---------- BUTTONS ---------- */
+
+#addCartBtn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#b7ff00;
+
+    color:#111;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+
+    0 0 15px #b7ff00;
+
+}
+
+#addCartBtn:hover{
+
+    background:#9b00ff;
+
+    color:white;
+
+    box-shadow:
+
+    0 0 18px #9b00ff;
+
+}
+/* ==========================================
+   KACHI POS SYSTEM
+   sales.css (Part 2B)
+========================================== */
+
+/* ---------- SHOPPING CART TABLE ---------- */
+
+#cartTable{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:15px;
+
+}
+
+#cartTable th{
+
+    background:#9b00ff;
+
+    color:#fff;
+
+    padding:15px;
+
+    text-align:left;
+
+    font-size:14px;
+
+}
+
+#cartTable td{
+
+    padding:15px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+#cartTable tbody tr{
+
+    transition:.3s;
+
+}
+
+#cartTable tbody tr:hover{
+
+    background:#241738;
+
+}
+
+#cartTable button{
+
+    width:35px;
+
+    height:35px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    color:#fff;
+
+    background:#ff3b3b;
+
+    transition:.3s;
+
+}
+
+#cartTable button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 10px #ff3b3b;
+
+}
+
+/* ---------- PAYMENT ---------- */
+
+.payment label{
+
+    display:block;
+
+    margin-top:18px;
+
+    margin-bottom:8px;
+
+    color:#b7ff00;
+
+    font-weight:600;
+
+}
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:15px 0;
+
+    font-size:17px;
+
+}
+
+.summary-row input{
+
+    width:130px;
+
+    margin:0;
+
+    text-align:right;
+
+}
+
+.total{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#b7ff00;
+
+}
+
+.payment hr{
+
+    border:none;
+
+    height:1px;
+
+    background:rgba(255,255,255,.12);
+
+    margin:25px 0;
+
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+
+.buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+.buttons button{
+
+    flex:1;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    transition:.35s;
+
+}
+
+#completeSale{
+
+    background:#b7ff00;
+
+    color:#111;
+
+    box-shadow:0 0 15px #b7ff00;
+
+}
+
+#completeSale:hover{
+
+    background:#9b00ff;
+
+    color:#fff;
+
+    box-shadow:0 0 20px #9b00ff;
+
+}
+
+#printReceipt{
+
+    background:#9b00ff;
+
+    color:#fff;
+
+    box-shadow:0 0 15px #9b00ff;
+
+}
+
+#printReceipt:hover{
+
+    background:#b7ff00;
+
+    color:#111;
+
+    box-shadow:0 0 20px #b7ff00;
+
+}
+
+/* ---------- RECENT SALES ---------- */
+
+.recent-sales{
+
+    margin-top:35px;
+
+    background:#171022;
+
+    border:2px solid #9b00ff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    overflow-x:auto;
+
+}
+
+.recent-sales h2{
+
+    color:#b7ff00;
+
+    margin-bottom:20px;
+
+}
+
+.recent-sales table{
+
+    width:100%;
+
+    min-width:800px;
+
+    border-collapse:collapse;
+
+}
+
+.recent-sales thead{
+
+    background:#9b00ff;
+
+}
+
+.recent-sales th{
+
+    padding:16px;
+
+    text-align:left;
+
+}
+
+.recent-sales td{
+
+    padding:16px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.recent-sales tbody tr:hover{
+
+    background:#241738;
+
+}
+
+/* ---------- SUCCESS BADGE ---------- */
+
+.success{
+
+    background:#00d26a;
+
+    color:#fff;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+/* ---------- ANIMATION ---------- */
+
+.card,
+.recent-sales{
+
+    animation:fadeUp .5s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:1100px){
+
+    .sidebar{
+
+        width:90px;
+
+    }
+
+    .logo h2{
+
+        display:none;
+
+    }
+
+    .sidebar li{
+
+        font-size:0;
+
+        text-align:center;
+
+    }
+
+    .sidebar li i{
+
+        margin:0;
+
+        font-size:20px;
+
+    }
+
+    .main{
+
+        margin-left:90px;
+
+        width:calc(100% - 90px);
+
+    }
+
+}
+
+@media(max-width:900px){
+
+    .pos-container{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .main{
+
+        padding:20px;
+
+    }
+
+    header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+    header h1{
+
+        font-size:28px;
+
+    }
+
+    .card{
+
+        padding:20px;
+
+    }
+
+}
